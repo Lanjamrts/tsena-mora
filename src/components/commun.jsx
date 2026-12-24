@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Heart, Wheat, Candy, Droplet, Bean, Carrot, Beef, Package, ArrowRight, RefreshCw, TriangleAlert, Loader2 } from 'lucide-react';
-import { usePrix, ar, moisAffiche } from '../prix.jsx';
+import { usePrix, ar, moisFr, moisAffiche } from '../prix.jsx';
 import { regionsFiables } from '../../lib/worldbank.js';
 
 const ICONES = [[/rice|wheat|maize|flour/, Wheat], [/sugar/, Candy], [/oil/, Droplet], [/bean/, Bean], [/cassava|potato|onion|tomato/, Carrot], [/meat/, Beef]];
