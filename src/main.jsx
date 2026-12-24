@@ -1,0 +1,55 @@
+import { StrictMode, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom';
+import { Home, ShoppingBasket, Heart, Send } from 'lucide-react';
+import { PrixProvider } from './prix.jsx';
+import Accueil from './pages/Accueil.jsx';
+import Produits from './pages/Produits.jsx';
+import Produit from './pages/Produit.jsx';
+import Bot from './pages/Bot.jsx';
+import './style.css';
+
+const liens = [
+  ['/', 'Accueil', Home], ['/produits', 'Produits', ShoppingBasket],
+  ['/favoris', 'Favoris', Heart], ['/bot', 'Bot', Send],
+];
+
+function App() {
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  return (
+    <>
+      <header className="nav">
+        <div className="wrap">
+          <Link to="/" className="marque"><img src="/baobab.svg" alt="" width="40" height="40" />Tsena Mora</Link>
+          <nav aria-label="Navigation principale">
+            {liens.map(([to, nom, Icone]) => (
+              <NavLink key={to} to={to} end={to === '/'}><Icone size={18} aria-hidden="true" /><span>{nom}</span></NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main key={pathname} className="page">
+        <Routes>
+          <Route path="/" element={<Accueil />} />
+          <Route path="/produits" element={<Produits />} />
+          <Route path="/favoris" element={<Produits favorisSeuls />} />
+          <Route path="/produits/:id" element={<Produit />} />
+          <Route path="/bot" element={<Bot />} />
+          <Route path="*" element={<div className="wrap etat"><h1>Page introuvable</h1><Link className="btn" to="/">Accueil</Link></div>} />
+        </Routes>
+      </main>
+      <footer>
+        <div className="wrap">
+          <strong>Tsena Mora</strong>
+          <p>Les prix sont des estimations mensuelles par marché, pas les prix du jour.
+            Source : <a href="https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M" target="_blank" rel="noreferrer">Banque mondiale, Real Time Food Prices</a>.</p>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode><BrowserRouter><PrixProvider><App /></PrixProvider></BrowserRouter></StrictMode>,
+);
