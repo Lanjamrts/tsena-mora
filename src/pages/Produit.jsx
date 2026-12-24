@@ -45,7 +45,7 @@ function Detail() {
               <li key={r.nom}>
                 <span>{r.nom}{etiquette && <em>{etiquette}</em>}</span>
                 <div><i style={{ width: `${(r.prix / maxBarre) * 100}%`, animationDelay: `${i * 50}ms` }} /></div>
-                <b>{ar(r.prix)} · {r.marches} marchés</b>
+                <b>{ar(r.prix)} · {r.marches} marché{r.marches > 1 ? 's' : ''}</b>
               </li>
             );
           })}

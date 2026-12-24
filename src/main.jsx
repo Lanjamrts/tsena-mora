@@ -1,17 +1,18 @@
 import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom';
-import { Home, ShoppingBasket, Heart, Send } from 'lucide-react';
+import { Home, ShoppingBasket, Heart, Send, ClipboardList } from 'lucide-react';
 import { PrixProvider } from './prix.jsx';
 import Accueil from './pages/Accueil.jsx';
 import Produits from './pages/Produits.jsx';
 import Produit from './pages/Produit.jsx';
 import Bot from './pages/Bot.jsx';
+import Releves from './pages/Releves.jsx';
 import './style.css';
 
 const liens = [
   ['/', 'Accueil', Home], ['/produits', 'Produits', ShoppingBasket],
-  ['/favoris', 'Favoris', Heart], ['/bot', 'Bot', Send],
+  ['/releves', 'Relevés', ClipboardList], ['/favoris', 'Favoris', Heart], ['/bot', 'Bot', Send],
 ];
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
           <Route path="/favoris" element={<Produits favorisSeuls />} />
           <Route path="/produits/:id" element={<Produit />} />
           <Route path="/bot" element={<Bot />} />
+          <Route path="/releves" element={<Releves />} />
           <Route path="*" element={<div className="wrap etat"><h1>Page introuvable</h1><Link className="btn" to="/">Accueil</Link></div>} />
         </Routes>
       </main>

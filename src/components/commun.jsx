@@ -24,7 +24,7 @@ export function Carte({ p, rang = 0 }) {
       <p className="prix">{ar(affiche.prix)}</p>
       <p className="discret">
         Estimation · {moisAffiche(p.mois, data?.recupereLe)}<br />
-        {fiables.length ? `Moins cher : ${affiche.nom}` : `Données limitées · ${affiche.nom}`} · {affiche.marches} marchés<br />
+        {fiables.length ? `Moins cher : ${affiche.nom}` : `Données limitées · ${affiche.nom}`} · {affiche.marches} marché{affiche.marches > 1 ? 's' : ''}<br />
         {data?.source?.nom}
       </p>
       <Link to={`/produits/${p.id}`} className="lien">Comparer <ArrowRight size={16} /></Link>

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { agreger, lireLignes } from '../lib/worldbank.js';
 import { repondre } from '../lib/bot.js';
+import { agregerPam } from '../lib/pam.js';
 
 // Valeurs fictives, réservées aux tests.
 const l = (mois, region, riz) => ({ ISO3: 'MDG', price_date: `${mois}-01`, adm1_name: region, c_rice: riz, c_food_price_index: 2 });
@@ -48,4 +49,10 @@ test('vérifie le libellé, le nombre de marchés et le seuil de classement', ()
   const [p] = agreger(lignes);
   assert.equal(p.nom, 'Riz local');
   assert.equal(p.regions.find((r) => r.nom === 'B').marches, 3);
+});
+
+test('PAM : dernier mois, médiane et nombre de marchés', () => {
+  const r = (date, market, price) => ({ date, market, price, admin1: 'A', commodity: 'X', unit: 'KG' });
+  const [p] = agregerPam([r('2000-01-15', 'm1', '999'), r('2000-02-15', 'm1', '10'), r('2000-02-15', 'm2', '30'), r('2000-02-15', 'm3', '20')]);
+  assert.deepEqual([p.mois, p.regions[0].prix, p.regions[0].marches], ['2000-02', 20, 3]);
 });
