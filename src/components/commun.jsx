@@ -44,3 +44,21 @@ export function Etat({ children }) {
   );
   return children;
 }
+
+// Carte dédiée aux relevés WFP
+export function CartePam({ p, rang = 0 }) {
+  const fiables = [...p.regions].filter((r) => r.marches >= 3).sort((a, b) => a.prix - b.prix);
+  const affiche = fiables[0] ?? p.regions[0];
+  const totalMarches = p.regions.reduce((n, r) => n + r.marches, 0);
+  return (
+    <article className="carte apparait" style={{ animationDelay: `${Math.min(rang, 8) * 60}ms` }}>
+      <IconeProduit id={p.id} />
+      <h3>{p.nom}{p.unite && <small> · 1 {p.unite.toLowerCase()}</small>}</h3>
+      {affiche && <><p className="prix">{ar(affiche.prix)}</p><p className="discret">
+        Relevé observé · {moisFr(p.mois)}<br />
+        {fiables.length ? `Moins cher : ${affiche.nom}` : 'données limitées'} · {totalMarches} marchés
+      </p></>}
+      <Link to="/releves" className="lien">Voir les régions <ArrowRight size={16} /></Link>
+    </article>
+  );
+}

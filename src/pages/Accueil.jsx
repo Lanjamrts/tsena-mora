@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, Scale, RefreshCw, MapPin } from 'lucide-react';
 import { usePrix } from '../prix.jsx';
-import { Carte, Etat } from '../components/commun.jsx';
+import { Carte, CartePam, Etat } from '../components/commun.jsx';
 
 export default function Accueil() {
-  const { produits } = usePrix();
+  const { produits, produitsPam } = usePrix();
   const [q, setQ] = useState('');
   const aller = useNavigate();
   const nbRegions = new Set(produits.flatMap((p) => p.regions.map((r) => r.nom))).size;
+  const ancien = (mois) => Date.now() - new Date(`${mois}-01T12:00:00`).getTime() > 183 * 24 * 3600 * 1000;
+  const pamRecents = produitsPam.filter((p) => !ancien(p.mois));
+  const pamAnciens = produitsPam.filter((p) => ancien(p.mois));
   useEffect(() => {
     const elements = document.querySelectorAll('.defile');
     if (!('IntersectionObserver' in window)) {
@@ -44,16 +47,32 @@ export default function Accueil() {
         </div>
       </section>
       <section className="wrap atouts defile">
-        {[[Scale, 'Comparaison', 'Le même produit, côte à côte dans chaque région.'],
-          [RefreshCw, 'Mise à jour automatique', 'Les données viennent directement de la source.'],
-          [MapPin, 'Source affichée', 'Des estimations datées, avec leur origine.']].map(([I, t, d]) => (
+        {[[Scale, 'Comparaison', 'Les prix sont comparés dans chaque région.'],
+          [RefreshCw, 'Données séparées', 'Les relevés PAM ne sont jamais mélangés aux estimations.'],
+          [MapPin, 'Sources affichées', 'PAM observé et Banque mondiale estimé, chacun daté.']].map(([I, t, d]) => (
           <div key={t} className="atout"><I size={26} /><h3>{t}</h3><p>{d}</p></div>
         ))}
       </section>
       <section className="wrap">
         <div className="entete-produits defile">
-          <h2>Produits suivis</h2>
-          <Link to="/produits" className="lien">Tout voir</Link>
+          <h2>Relevés WFP récents</h2>
+          <Link to="/releves" className="lien">Tous les relevés</Link>
+        </div>
+        {pamRecents.length ? <div className="grille">{pamRecents.slice(0, 8).map((p, i) => <CartePam key={p.id} p={p} rang={i} />)}</div>
+          : <p className="discret">Aucun relevé récent disponible.</p>}
+      </section>
+      <section className="wrap">
+        <div className="entete-produits defile">
+          <h2>Données anciennes</h2>
+          <Link to="/releves" className="lien">Consulter les relevés</Link>
+        </div>
+        {pamAnciens.length ? <div className="grille">{pamAnciens.slice(0, 8).map((p, i) => <CartePam key={p.id} p={p} rang={i} />)}</div>
+          : <p className="discret">Aucune donnée ancienne à signaler.</p>}
+      </section>
+      <section className="wrap">
+        <div className="entete-produits defile">
+          <h2>Estimations</h2>
+          <Link to="/produits" className="lien">Voir les estimations</Link>
         </div>
         <Etat><div className="grille">{produits.slice(0, 8).map((p, i) => <Carte key={p.id} p={p} rang={i} />)}</div></Etat>
       </section>

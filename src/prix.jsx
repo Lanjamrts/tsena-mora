@@ -10,6 +10,7 @@ function lireFavoris() {
 
 export function PrixProvider({ children }) {
   const [etat, setEtat] = useState({ chargement: true, erreur: '', data: null });
+  const [pam, setPam] = useState({ chargement: true, erreur: '', data: null });
   const [favoris, setFavoris] = useState(lireFavoris);
 
   const charger = useCallback(async () => {
@@ -25,12 +26,24 @@ export function PrixProvider({ children }) {
     }
   }, []);
 
-  useEffect(() => { charger(); }, [charger]);
+  const chargerPam = useCallback(async () => {
+    try {
+      const res = await fetch('/data/pam.json');
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (!Array.isArray(data.produits)) throw new Error();
+      setPam({ chargement: false, erreur: '', data });
+    } catch {
+      setPam({ chargement: false, erreur: 'Impossible de récupérer les relevés PAM.', data: null });
+    }
+  }, []);
+
+  useEffect(() => { charger(); chargerPam(); }, [charger, chargerPam]);
   useEffect(() => { try { localStorage.setItem('tm_favoris', JSON.stringify(favoris)); } catch { /* stockage indisponible */ } }, [favoris]);
 
   const basculer = (id) => setFavoris((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
 
-  return <Contexte.Provider value={{ ...etat, produits: etat.data?.produits ?? [], favoris, basculer, charger }}>{children}</Contexte.Provider>;
+  return <Contexte.Provider value={{ ...etat, pam, produits: etat.data?.produits ?? [], produitsPam: pam.data?.produits ?? [], donneesPam: pam.data, favoris, basculer, charger }}>{children}</Contexte.Provider>;
 }
 
 export const ar = (n) => `${n.toLocaleString('fr-FR')} Ar`;

@@ -44,8 +44,9 @@ function App() {
       <footer>
         <div className="wrap">
           <img className="footer-logo" src="/media/logo.webp" alt="Tsena Mora" width="108" height="72" loading="lazy" decoding="async" />
-          <p>Les prix affichés sont des estimations mensuelles par marché, pas des prix observés du jour.
-            Source : <a href="https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M" target="_blank" rel="noreferrer">Banque mondiale, Real Time Food Prices</a>.</p>
+          <p>Les prix affichés sont des estimations mensuelles par marché, pas des prix observés du jour.<br />
+            <strong>Relevés observés :</strong> <a href="https://data.humdata.org/dataset/wfp-food-prices-for-madagascar" target="_blank" rel="noreferrer">Programme alimentaire mondial (PAM)</a>, licence CC BY-IGO.<br />
+            <strong>Estimations :</strong> <a href="https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M" target="_blank" rel="noreferrer">Banque mondiale, Real Time Food Prices</a>. Les deux sources sont affichées séparément.</p>
         </div>
       </footer>
     </>
