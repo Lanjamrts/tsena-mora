@@ -21,7 +21,7 @@ function App() {
     <>
       <header className="nav">
         <div className="wrap">
-          <Link to="/" className="marque"><img src="/baobab.svg" alt="" width="40" height="40" />Tsena Mora</Link>
+          <Link to="/" className="marque"><img src="/media/logo.webp" alt="" width="54" height="36" loading="lazy" decoding="async" />Tsena Mora</Link>
           <nav aria-label="Navigation principale">
             {liens.map(([to, nom, Icone]) => (
               <NavLink key={to} to={to} end={to === '/'}><Icone size={18} aria-hidden="true" /><span>{nom}</span></NavLink>
@@ -41,7 +41,7 @@ function App() {
       </main>
       <footer>
         <div className="wrap">
-          <strong>Tsena Mora</strong>
+          <img className="footer-logo" src="/media/logo.webp" alt="Tsena Mora" width="108" height="72" loading="lazy" decoding="async" />
           <p>Les prix sont des estimations mensuelles par marché, pas les prix du jour.
             Source : <a href="https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M" target="_blank" rel="noreferrer">Banque mondiale, Real Time Food Prices</a>.</p>
         </div>
