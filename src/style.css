@@ -39,7 +39,8 @@ section.wrap { padding-block:2.5rem; }
 .atout svg { color:var(--caramel); margin-bottom:.6rem; transition:transform .3s ease; }
 .atout:hover svg { transform:scale(1.12) rotate(-4deg); }
 .titre { display:flex; justify-content:space-between; align-items:center; }
-.section-produits { background:url('/media/legumes.webp') center/cover no-repeat; padding-block:2.5rem; }
+.section-produits { background:linear-gradient(rgba(30,30,30,.68),rgba(30,30,30,.68)),url('/media/legumes.webp') center/cover no-repeat; padding-block:2.5rem; }
+.section-produits h1,.section-produits .etat { color:var(--blanc); }
 .entete-produits { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.25rem; }
 .entete-produits h2 { margin:0; }
 .entete-produits .lien { margin:0; }
