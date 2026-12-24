@@ -5,7 +5,7 @@ import { repondre } from '../lib/bot.js';
 
 // Valeurs fictives, réservées aux tests.
 const l = (mois, region, riz) => ({ ISO3: 'MDG', price_date: `${mois}-01`, adm1_name: region, c_rice: riz, c_food_price_index: 2 });
-const lignes = [l('2026-01', 'A', 100), l('2026-02', 'A', 300), l('2026-02', 'B', 200), l('2026-02', 'B', 220), l('2026-02', 'C', null)];
+const lignes = [l('2026-01', 'A', 100), l('2026-02', 'A', 300), l('2026-02', 'B', 200), l('2026-02', 'B', 220), l('2026-02', 'B', 210), l('2026-02', 'C', null)];
 
 test('agrège par région, trie et ignore les vides', () => {
   const [p, ...reste] = agreger(lignes);
@@ -42,4 +42,10 @@ test('s’arrête si le filtre année est ignoré', async () => {
 test('lit l’unité annoncée par la source', () => {
   const [p] = agreger([{ ...l('2026-02', 'A', 100), components: 'rice (1 KG, Index Weight = 1)' }]);
   assert.equal(p.unite, 'kg');
+});
+
+test('vérifie le libellé, le nombre de marchés et le seuil de classement', () => {
+  const [p] = agreger(lignes);
+  assert.equal(p.nom, 'Riz local');
+  assert.equal(p.regions.find((r) => r.nom === 'B').marches, 3);
 });

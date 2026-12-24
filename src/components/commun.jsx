@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Heart, Wheat, Candy, Droplet, Bean, Carrot, Beef, Package, ArrowRight, RefreshCw, TriangleAlert, Loader2 } from 'lucide-react';
-import { usePrix, ar, moisFr } from '../prix.jsx';
+import { usePrix, ar, moisAffiche } from '../prix.jsx';
+import { regionsFiables } from '../../lib/worldbank.js';
 
 const ICONES = [[/rice|wheat|maize|flour/, Wheat], [/sugar/, Candy], [/oil/, Droplet], [/bean/, Bean], [/cassava|potato|onion|tomato/, Carrot], [/meat/, Beef]];
 export function IconeProduit({ id, size = 28 }) {
@@ -9,9 +10,10 @@ export function IconeProduit({ id, size = 28 }) {
 }
 
 export function Carte({ p, rang = 0 }) {
-  const { favoris, basculer } = usePrix();
+  const { favoris, basculer, data } = usePrix();
   const actif = favoris.includes(p.id);
-  const min = p.regions[0];
+  const fiables = regionsFiables(p.regions);
+  const affiche = fiables[0] ?? p.regions[0];
   return (
     <article className="carte apparait" style={{ animationDelay: `${Math.min(rang, 8) * 60}ms` }}>
       <button className={`coeur${actif ? ' actif' : ''}`} onClick={() => basculer(p.id)} aria-pressed={actif} aria-label={`Favori : ${p.nom}`}>
@@ -19,8 +21,12 @@ export function Carte({ p, rang = 0 }) {
       </button>
       <IconeProduit id={p.id} />
       <h3>{p.nom}{p.unite && <small> · 1 {p.unite}</small>}</h3>
-      <p className="prix">{ar(min.prix)}</p>
-      <p className="discret">le moins cher : {min.nom}<br />{moisFr(p.mois)}</p>
+      <p className="prix">{ar(affiche.prix)}</p>
+      <p className="discret">
+        Estimation · {moisAffiche(p.mois, data?.recupereLe)}<br />
+        {fiables.length ? `Moins cher : ${affiche.nom}` : `Données limitées · ${affiche.nom}`} · {affiche.marches} marchés<br />
+        {data?.source?.nom}
+      </p>
       <Link to={`/produits/${p.id}`} className="lien">Comparer <ArrowRight size={16} /></Link>
     </article>
   );

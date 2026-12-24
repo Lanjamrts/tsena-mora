@@ -1,0 +1,73 @@
+﻿mois,produit_id,produit,unite,prix_moyen_national_ar,type_donnee,source,source_url,date_recuperation
+2025-01,maize_fao,Maïs (série FAO),kg,2131,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-02,maize_fao,Maïs (série FAO),kg,2057,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-03,maize_fao,Maïs (série FAO),kg,2089,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-04,maize_fao,Maïs (série FAO),kg,2123,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-05,maize_fao,Maïs (série FAO),kg,2126,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-06,maize_fao,Maïs (série FAO),kg,2135,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-07,maize_fao,Maïs (série FAO),kg,2147,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-08,maize_fao,Maïs (série FAO),kg,2161,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-09,maize_fao,Maïs (série FAO),kg,2158,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-10,maize_fao,Maïs (série FAO),kg,2149,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-11,maize_fao,Maïs (série FAO),kg,2144,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-12,maize_fao,Maïs (série FAO),kg,2227,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-01,maize_fao,Maïs (série FAO),kg,2211,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-02,maize_fao,Maïs (série FAO),kg,2304,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-03,maize_fao,Maïs (série FAO),kg,2315,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-04,maize_fao,Maïs (série FAO),kg,2180,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-05,maize_fao,Maïs (série FAO),kg,2083,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-06,maize_fao,Maïs (série FAO),kg,2023,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-07,maize_fao,Maïs (série FAO),kg,2101,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-08,maize_fao,Maïs (série FAO),kg,2163,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-09,maize_fao,Maïs (série FAO),kg,2142,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-10,maize_fao,Maïs (série FAO),kg,2094,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-11,maize_fao,Maïs (série FAO),kg,2108,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-12,maize_fao,Maïs (série FAO),kg,2119,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-01,rice,Riz,kg,3467,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-02,rice,Riz,kg,3348,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-03,rice,Riz,kg,3181,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-04,rice,Riz,kg,3090,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-05,rice,Riz,kg,2898,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-06,rice,Riz,kg,2908,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-07,rice,Riz,kg,2843,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-08,rice,Riz,kg,2961,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-09,rice,Riz,kg,3054,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-10,rice,Riz,kg,3117,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-11,rice,Riz,kg,3093,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-12,rice,Riz,kg,3031,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-01,rice,Riz,kg,2918,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-02,rice,Riz,kg,2912,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-03,rice,Riz,kg,2753,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-04,rice,Riz,kg,2632,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-05,rice,Riz,kg,2534,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-06,rice,Riz,kg,2473,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-07,rice,Riz,kg,2571,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-08,rice,Riz,kg,2695,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-09,rice,Riz,kg,2686,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-10,rice,Riz,kg,2695,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-11,rice,Riz,kg,2720,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-12,rice,Riz,kg,2746,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-01,rice_gasy_fao,Riz gasy,kg,3196,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-02,rice_gasy_fao,Riz gasy,kg,3063,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-03,rice_gasy_fao,Riz gasy,kg,2997,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-04,rice_gasy_fao,Riz gasy,kg,2947,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-05,rice_gasy_fao,Riz gasy,kg,2835,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-06,rice_gasy_fao,Riz gasy,kg,2841,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-07,rice_gasy_fao,Riz gasy,kg,2769,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-08,rice_gasy_fao,Riz gasy,kg,2815,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-09,rice_gasy_fao,Riz gasy,kg,2885,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-10,rice_gasy_fao,Riz gasy,kg,2919,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-11,rice_gasy_fao,Riz gasy,kg,2920,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2025-12,rice_gasy_fao,Riz gasy,kg,2945,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-01,rice_gasy_fao,Riz gasy,kg,2794,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-02,rice_gasy_fao,Riz gasy,kg,2608,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-03,rice_gasy_fao,Riz gasy,kg,2429,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-04,rice_gasy_fao,Riz gasy,kg,2319,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-05,rice_gasy_fao,Riz gasy,kg,2255,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-06,rice_gasy_fao,Riz gasy,kg,2192,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-07,rice_gasy_fao,Riz gasy,kg,2257,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-08,rice_gasy_fao,Riz gasy,kg,2315,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-09,rice_gasy_fao,Riz gasy,kg,2316,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-10,rice_gasy_fao,Riz gasy,kg,2361,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-11,rice_gasy_fao,Riz gasy,kg,2397,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24
+2026-12,rice_gasy_fao,Riz gasy,kg,2429,estimation_modele,"Banque mondiale, Real Time Food Prices",https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M,2026-12-24

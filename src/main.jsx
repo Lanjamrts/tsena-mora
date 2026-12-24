@@ -42,7 +42,7 @@ function App() {
       <footer>
         <div className="wrap">
           <img className="footer-logo" src="/media/logo.webp" alt="Tsena Mora" width="108" height="72" loading="lazy" decoding="async" />
-          <p>Les prix sont des estimations mensuelles par marché, pas les prix du jour.
+          <p>Les prix affichés sont des estimations mensuelles par marché, pas des prix observés du jour.
             Source : <a href="https://microdata.worldbank.org/index.php/catalog/study/WLD_2021_RTFP_v02_M" target="_blank" rel="noreferrer">Banque mondiale, Real Time Food Prices</a>.</p>
         </div>
       </footer>

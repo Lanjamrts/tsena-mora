@@ -36,3 +36,4 @@ export function PrixProvider({ children }) {
 export const ar = (n) => `${n.toLocaleString('fr-FR')} Ar`;
 export const moisFr = (m) => new Date(`${m}-01T12:00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
 export const sansAccents = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+export const moisAffiche = (mois, recupereLe) => `${moisFr(mois)}${String(recupereLe ?? '').slice(0, 7) === mois ? ' (en cours)' : ''}`;
