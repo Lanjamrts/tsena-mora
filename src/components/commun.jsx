@@ -20,8 +20,9 @@ function ResumeSource({ titre, serie, source, moisRecuperation, regionLocale, pa
   return (
     <div className="source-prix">
       <h4>{titre}</h4>
-      <p className="discret">{fiables.length ? `Moins cher · ${ar(premier.prix)} · ${premier.nom}` : premier ? `Prix disponible · ${ar(premier.prix)} · ${premier.nom}` : 'Aucun prix régional disponible'}<br />
-        {regionLocale ? local ? `Ma région · ${ar(local.prix)} · ${regionLocale}` : `Pas de donnée pour ${regionLocale}` : 'Choisissez votre région pour voir le prix local'}<br />
+      {premier && <p className="prix">{ar(premier.prix)}</p>}
+      <p className="discret">{fiables.length ? `Moins cher : ${premier.nom}` : premier ? `Données limitées : ${premier.nom}` : 'Aucune donnée régionale'}<br />
+        {regionLocale && (local ? `Ma région · ${ar(local.prix)} · ${regionLocale}` : `Pas de donnée pour ${regionLocale}`)}{regionLocale && <br />}
         {fiables.length ? `${premier.marches} marchés dans cette région` : 'Aucun classement : moins de 3 marchés par région'}<br />
         {moisAffiche(serie.mois, moisRecuperation)} · 1 {serie.unite?.toLowerCase() || 'unité'}<br />
         {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.nom}</a> : source?.nom}
