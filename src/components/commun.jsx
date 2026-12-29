@@ -3,6 +3,7 @@ import { Heart, Wheat, Candy, Droplet, Bean, Carrot, Beef, Package, ArrowRight, 
 import { usePrix, ar, moisFr, moisAffiche } from '../prix.jsx';
 import { regionsFiables } from '../../lib/worldbank.js';
 import { lienVersReleves, regionLaMoinsCherePam, regionsFiablesPam } from '../../lib/pam.js';
+import { donneeAncienne } from '../../lib/produits.js';
 
 const ICONES = [[/rice|wheat|maize|flour/, Wheat], [/sugar/, Candy], [/oil/, Droplet], [/bean/, Bean], [/cassava|potato|onion|tomato/, Carrot], [/meat/, Beef]];
 export function IconeProduit({ id, size = 28 }) {
@@ -33,14 +34,53 @@ export function Carte({ p, rang = 0 }) {
   );
 }
 
+function ResumeSource({ titre, serie, source, moisRecuperation, pam = false }) {
+  const fiables = pam ? regionsFiablesPam(serie?.regions) : regionsFiables(serie?.regions);
+  const premier = fiables[0] ?? serie?.regions?.[0];
+  return (
+    <div className="source-prix">
+      <h4>{titre}</h4>
+      {serie ? <>
+        {premier && <p className="prix">{ar(premier.prix)}</p>}
+        <p className="discret">{fiables.length ? `Moins cher : ${premier.nom}` : `Prix disponible : ${premier?.nom ?? 'non indiqué'}`}<br />
+          {fiables.length ? `${premier.marches} marchés classés` : 'Aucun classement : moins de 3 marchés par région'}<br />
+          {moisAffiche(serie.mois, moisRecuperation)} · 1 {serie.unite?.toLowerCase() || 'unité'}<br />
+          {source?.nom}
+        </p>
+        {donneeAncienne(serie.mois) && <p className="alerte-donnee">Donnée datant de plus de 6 mois.</p>}
+      </> : <p className="discret">Aucune donnée correspondante dans cette source.</p>}
+    </div>
+  );
+}
+
+export function CarteCatalogue({ p, rang = 0 }) {
+  const { favoris, basculer, data, donneesPam } = usePrix();
+  const actif = favoris.includes(p.id);
+  const sourcePam = { nom: 'Programme alimentaire mondial (PAM)' };
+  return (
+    <article className="carte apparait" style={{ animationDelay: `${Math.min(rang, 8) * 60}ms` }}>
+      <button className={`coeur${actif ? ' actif' : ''}`} onClick={() => basculer(p.id)} aria-pressed={actif} aria-label={`Favori : ${p.nom}`}>
+        <Heart size={18} fill={actif ? 'currentColor' : 'none'} />
+      </button>
+      <IconeProduit id={p.id} />
+      <h3>{p.nom}{p.unite && <small> · 1 {p.unite}</small>}</h3>
+      <div className="sources-prix">
+        <ResumeSource titre="Relevé observé (PAM)" serie={p.releve} source={sourcePam} moisRecuperation={donneesPam?.recupereLe} pam />
+        <ResumeSource titre="Estimation (Banque mondiale)" serie={p.estimation} source={data?.source} moisRecuperation={data?.recupereLe} />
+      </div>
+      <Link to={`/produits/${p.id}`} className="lien">Comparer <ArrowRight size={16} /></Link>
+    </article>
+  );
+}
+
 // Affiche le chargement ou l'erreur ; sinon le contenu.
 export function Etat({ children }) {
-  const { chargement, erreur, data, charger } = usePrix();
-  if (chargement) return <div className="etat" role="status"><Loader2 className="tourne" size={34} /><p>Chargement des prix…</p></div>;
-  if (!data) return (
+  const { chargement, erreur, data, pam, chargerTout } = usePrix();
+  if (chargement && pam.chargement) return <div className="etat" role="status"><Loader2 className="tourne" size={34} /><p>Chargement des prix…</p></div>;
+  if (!data && !pam.data) return (
     <div className="etat" role="alert">
-      <TriangleAlert size={34} /><p>{erreur}</p>
-      <button className="btn" onClick={charger}><RefreshCw size={16} /> Réessayer</button>
+      <TriangleAlert size={34} /><p>{[erreur, pam.erreur].filter(Boolean).join(' ')}</p>
+      <button className="btn" onClick={chargerTout}><RefreshCw size={16} /> Réessayer</button>
     </div>
   );
   return children;

@@ -48,6 +48,11 @@ section.wrap { padding-block:2.5rem; }
 .carte { position:relative; background:var(--blanc); border-radius:20px; padding:1.3rem; box-shadow:0 4px 18px #4a1a1214; transition:translate .25s,box-shadow .25s; }
 .carte:hover { translate:0 -5px; box-shadow:0 14px 30px #4a1a122b; }
 .carte h3 { margin-block:.8rem .2rem; }
+.sources-prix { display:grid; gap:.55rem; margin-top:.75rem; }
+.source-prix + .source-prix { border-top:1px solid #4a1a1226; padding-top:.55rem; }
+.source-prix h4 { color:var(--brun); font-size:.9rem; }
+.source-prix .prix { font-size:1.35rem; }
+.alerte-donnee { color:var(--brun); font-size:.8rem; font-weight:700; }
 .carte small,.discret { font-weight:400; font-size:.88rem; opacity:.75; }
 .icone { display:inline-grid; place-items:center; padding:.8rem; border-radius:16px; background:var(--creme); color:var(--brun); transition:transform .3s ease,background .3s ease; }
 .carte:hover .icone { transform:scale(1.08) rotate(-3deg); background:var(--caramel); }

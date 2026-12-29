@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Trophy, TrendingUp, Calculator } from 'lucide-react';
 import { usePrix, ar, moisAffiche } from '../prix.jsx';
 import { regionsFiables } from '../../lib/worldbank.js';
+import { regionsFiablesPam } from '../../lib/pam.js';
+import { donneeAncienne } from '../../lib/produits.js';
 import { Etat, IconeProduit } from '../components/commun.jsx';
 
 function Courbe({ points, recupereLe }) {
@@ -20,39 +22,47 @@ function Courbe({ points, recupereLe }) {
 
 function Detail() {
   const { id } = useParams();
-  const { produits, data } = usePrix();
-  const p = produits.find((x) => x.id === id);
+  const { catalogue, data, donneesPam } = usePrix();
+  const p = catalogue.find((x) => x.id === id);
   if (!p) return <p className="etat">Produit introuvable.</p>;
-  const fiables = regionsFiables(p.regions);
-  const min = fiables[0];
-  const max = fiables.at(-1);
-  const maxBarre = Math.max(...p.regions.map((r) => r.prix));
+  const sourcePam = { nom: 'Programme alimentaire mondial (PAM)', url: donneesPam?.url };
   return (
     <>
-      <div className="entete"><IconeProduit id={p.id} size={36} /><div><h1>{p.nom}</h1><p className="discret">Estimation · {p.unite && `Prix pour 1 ${p.unite} · `}{moisAffiche(p.mois, data?.recupereLe)}<br />Source : {data?.source?.nom}</p></div></div>
-      {fiables.length > 0 && <div className="resume">
-        <div className="atout"><Trophy /><p>Moins cher · {min.nom}</p><p className="prix">{ar(min.prix)}</p><p className="discret">{min.marches} marchés</p></div>
-        {fiables.length > 1 && <div className="atout"><TrendingUp /><p>Plus cher · {max.nom}</p><p className="prix">{ar(max.prix)}</p><p className="discret">{max.marches} marchés</p></div>}
-        <div className="atout"><Calculator /><p>Moyenne des marchés</p><p className="prix">{ar(p.moyenne)}</p></div>
-      </div>}
-      {fiables.length === 0 && <p className="discret">Aucune région ne compte 3 marchés ou plus : aucun classement disponible.</p>}
-      <div className="panneau">
-        <h2>Par région</h2>
+      <div className="entete"><IconeProduit id={p.id} size={36} /><div><h1>{p.nom}</h1></div></div>
+      <BlocSource titre="Relevé observé (PAM)" serie={p.releve} source={sourcePam} recupereLe={donneesPam?.recupereLe} pam />
+      <BlocSource titre="Estimation (Banque mondiale)" serie={p.estimation} source={data?.source} recupereLe={data?.recupereLe} />
+      {p.estimation && <div className="panneau"><h2>Évolution de l’estimation moyenne</h2><Courbe points={p.estimation.historique} recupereLe={data?.recupereLe} /></div>}
+    </>
+  );
+}
+
+function BlocSource({ titre, serie, source, recupereLe, pam = false }) {
+  const regions = serie?.regions ?? [];
+  const fiables = pam ? regionsFiablesPam(regions) : regionsFiables(regions);
+  const moinsCher = fiables[0];
+  const maximum = Math.max(1, ...regions.map((region) => region.prix));
+  return (
+    <div className="panneau">
+      <h2>{titre}</h2>
+      {serie ? <>
+        <p className="discret">{moisAffiche(serie.mois, recupereLe)} · prix pour 1 {serie.unite?.toLowerCase() || 'unité'}<br />
+          Source : {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.nom}</a> : source?.nom}</p>
+        {donneeAncienne(serie.mois) && <p className="alerte-donnee" role="alert">Attention : cette donnée date de plus de 6 mois.</p>}
+        {fiables.length === 0 && <p className="discret">Aucun classement : aucune région ne compte 3 marchés ou plus.</p>}
         <ol className="barres">
-          {p.regions.map((r, i) => {
-            const etiquette = r.marches >= 3 && r === min ? ' Moins cher' : r.marches >= 3 && fiables.length > 1 && r === max ? ' Plus cher' : r.marches < 3 ? ' Données limitées' : '';
+          {regions.map((region, index) => {
+            const etiquette = region === moinsCher ? ' Moins cher' : region.marches < 3 ? ' Données limitées' : '';
             return (
-              <li key={r.nom}>
-                <span>{r.nom}{etiquette && <em>{etiquette}</em>}</span>
-                <div><i style={{ width: `${(r.prix / maxBarre) * 100}%`, animationDelay: `${i * 50}ms` }} /></div>
-                <b>{ar(r.prix)} · {r.marches} marché{r.marches > 1 ? 's' : ''}</b>
+              <li key={region.nom}>
+                <span>{region.nom}{etiquette && <em>{etiquette}</em>}</span>
+                <div><i style={{ width: `${(region.prix / maximum) * 100}%`, animationDelay: `${index * 50}ms` }} /></div>
+                <b>{ar(region.prix)} · {region.marches} marché{region.marches > 1 ? 's' : ''}</b>
               </li>
             );
           })}
         </ol>
-      </div>
-      <div className="panneau"><h2>Évolution de la moyenne</h2><Courbe points={p.historique} recupereLe={data?.recupereLe} /></div>
-    </>
+      </> : <p className="discret">Aucune donnée correspondante n’est disponible pour cette source.</p>}
+    </div>
   );
 }
 

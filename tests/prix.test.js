@@ -5,7 +5,7 @@ import { agreger, lireLignes } from '../lib/worldbank.js';
 import { repondre } from '../lib/bot.js';
 import { agregerPam } from '../lib/pam.js';
 import { lienVersReleves, regionLaMoinsCherePam } from '../lib/pam.js';
-import { prioriserProduits } from '../lib/produits.js';
+import { construireCatalogue, donneeAncienne, prioriserProduits } from '../lib/produits.js';
 
 // Valeurs fictives, réservées aux tests.
 const l = (mois, region, riz) => ({ ISO3: 'MDG', price_date: `${mois}-01`, adm1_name: region, c_rice: riz, c_food_price_index: 2 });
@@ -20,9 +20,20 @@ test('agrège par région, trie et ignore les vides', () => {
 });
 
 test('le bot trouve un produit sans accents ni majuscules', () => {
-  const data = { produits: agreger(lignes), source: { nom: 'test' } };
-  assert.match(repondre('/prix RIZ', data), /1\. B : 210 Ar/);
-  assert.match(repondre('caviar', data), /introuvable/);
+  const produits = construireCatalogue(agreger(lignes), []);
+  const reponse = repondre('/prix RIZ', { produits, source: { nom: 'test' } });
+  assert.match(reponse, /Estimation \(Banque mondiale\)/);
+  assert.match(reponse, /1\. B : 210 Ar/);
+  assert.match(repondre('caviar', { produits }), /introuvable/);
+});
+
+test('le bot sépare les classements observés et estimés', () => {
+  const estimation = { id: 'maize_fao', nom: 'Maïs', unite: 'kg', mois: '2026-02', regions: [{ nom: 'Estimation', prix: 210, marches: 3 }] };
+  const releve = { id: 'maize-kg', nom: 'Maïs', unite: 'KG', mois: '2026-02', regions: [{ nom: 'Observation', prix: 100, marches: 3 }] };
+  const produits = construireCatalogue([estimation], [releve]);
+  const reponse = repondre('mais', { produits, source: { nom: 'Banque mondiale' }, sourcePam: { nom: 'Programme alimentaire mondial' } });
+  assert.match(reponse, /Relevé observé \(PAM\).*Observation : 100 Ar/s);
+  assert.match(reponse, /Estimation \(Banque mondiale\).*Estimation : 210 Ar/s);
 });
 
 test('une erreur de l’API est signalée', async () => {
@@ -83,4 +94,23 @@ test('Actions met à jour chaque source indépendamment', async () => {
   assert.match(workflow, /run: node scripts\/maj-prix\.js\s+continue-on-error: true/);
   assert.match(workflow, /run: node scripts\/telecharger-pam\.mjs\s+continue-on-error: true/);
   assert.match(workflow, /git add .*public\/data\/pam\.json/);
+});
+
+test('le catalogue associe uniquement les identifiants explicitement déclarés', () => {
+  const estimation = { id: 'maize_fao', nom: 'Maïs', unite: 'kg' };
+  const releveMais = { id: 'maize-kg', nom: 'Maïs', unite: 'KG' };
+  const estimationRiz = { id: 'rice', nom: 'Riz local', unite: 'kg' };
+  const releveRiz = { id: 'rice-local-kg', nom: 'Riz local', unite: 'KG' };
+  const catalogue = construireCatalogue([estimation, estimationRiz], [releveMais, releveRiz]);
+  const mais = catalogue.find((p) => p.id === 'maize_fao');
+  assert.deepEqual([mais.estimation, mais.releve], [estimation, releveMais]);
+  assert.equal(catalogue.filter((p) => p.nom === 'Riz local').length, 2);
+  assert.equal(catalogue.find((p) => p.id === 'rice').releve, null);
+  assert.equal(catalogue.find((p) => p.id === 'pam-rice-local-kg').estimation, null);
+});
+
+test('signale une donnée de plus de six mois sans rendre récent le mois courant', () => {
+  const maintenant = new Date('2026-08-01T12:00:00').getTime();
+  assert.equal(donneeAncienne('2026-01', maintenant), true);
+  assert.equal(donneeAncienne('2026-03', maintenant), false);
 });

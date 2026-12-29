@@ -1,5 +1,10 @@
 import prix from '../public/data/prix.json' with { type: 'json' };
+import pam from '../public/data/pam.json' with { type: 'json' };
 import { repondre } from '../lib/bot.js';
+import { construireCatalogue } from '../lib/produits.js';
+
+const catalogue = construireCatalogue(prix.produits, pam.produits);
+const sourcePam = { nom: 'Programme alimentaire mondial (PAM)', url: pam.url };
 
 export default async function handler(req, res) {
   const secret = process.env.TELEGRAM_SECRET;
@@ -9,8 +14,8 @@ export default async function handler(req, res) {
 
   const { message } = req.body ?? {};
   if (message?.text) {
-    const text = prix.produits.length
-      ? repondre(message.text, prix)
+    const text = catalogue.length
+      ? repondre(message.text, { produits: catalogue, source: prix.source, sourcePam, recupereLe: prix.recupereLe, recupereLePam: pam.recupereLe })
       : 'Les prix ne sont pas encore disponibles. Réessayez plus tard.';
     await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',

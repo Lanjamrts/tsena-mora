@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { construireCatalogue } from '../lib/produits.js';
 
 const Contexte = createContext(null);
 export const usePrix = () => useContext(Contexte);
@@ -38,12 +39,17 @@ export function PrixProvider({ children }) {
     }
   }, []);
 
+  const chargerTout = useCallback(() => { charger(); chargerPam(); }, [charger, chargerPam]);
+
   useEffect(() => { charger(); chargerPam(); }, [charger, chargerPam]);
   useEffect(() => { try { localStorage.setItem('tm_favoris', JSON.stringify(favoris)); } catch { /* stockage indisponible */ } }, [favoris]);
 
   const basculer = (id) => setFavoris((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
 
-  return <Contexte.Provider value={{ ...etat, pam, produits: etat.data?.produits ?? [], produitsPam: pam.data?.produits ?? [], donneesPam: pam.data, favoris, basculer, charger }}>{children}</Contexte.Provider>;
+  const produits = etat.data?.produits ?? [];
+  const produitsPam = pam.data?.produits ?? [];
+  const catalogue = construireCatalogue(produits, produitsPam);
+  return <Contexte.Provider value={{ ...etat, pam, produits, produitsPam, catalogue, donneesPam: pam.data, favoris, basculer, charger, chargerPam, chargerTout }}>{children}</Contexte.Provider>;
 }
 
 export const ar = (n) => `${n.toLocaleString('fr-FR')} Ar`;
