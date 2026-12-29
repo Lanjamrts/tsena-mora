@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Heart, Wheat, Candy, Droplet, Bean, Carrot, Beef, Package, ArrowRight, RefreshCw, TriangleAlert, Loader2 } from 'lucide-react';
-import { usePrix, ar, moisFr, moisAffiche } from '../prix.jsx';
+import { Heart, Wheat, Candy, Droplet, Bean, Carrot, Beef, Package, ArrowRight, RefreshCw, TriangleAlert, Loader2, MapPin } from 'lucide-react';
+import { usePrix, ar, moisAffiche } from '../prix.jsx';
 import { regionsFiables } from '../../lib/worldbank.js';
+import { regionsFiablesPam } from '../../lib/pam.js';
+import { donneeAncienne, prixDansRegion } from '../../lib/produits.js';
 
 const ICONES = [[/rice|wheat|maize|flour/, Wheat], [/sugar/, Candy], [/oil/, Droplet], [/bean/, Bean], [/cassava|potato|onion|tomato/, Carrot], [/meat/, Beef]];
 export function IconeProduit({ id, size = 28 }) {
@@ -9,11 +11,44 @@ export function IconeProduit({ id, size = 28 }) {
   return <span className="icone"><Icone size={size} strokeWidth={1.7} aria-hidden="true" /></span>;
 }
 
-export function Carte({ p, rang = 0 }) {
-  const { favoris, basculer, data } = usePrix();
+function ResumeSource({ titre, serie, source, moisRecuperation, regionLocale, pam = false, masquerAnciennes = false }) {
+  if (!serie) return null;
+  if (masquerAnciennes && donneeAncienne(serie.mois)) return null;
+  const fiables = pam ? regionsFiablesPam(serie?.regions) : regionsFiables(serie?.regions);
+  const premier = fiables[0] ?? serie?.regions?.[0];
+  const local = prixDansRegion(serie, regionLocale);
+  return (
+    <div className="source-prix">
+      <h4>{titre}</h4>
+      {premier && <p className="prix">{ar(premier.prix)}</p>}
+      <p className="discret">{fiables.length ? `Moins cher : ${premier.nom} (${premier.marches} marché${premier.marches > 1 ? 's' : ''})` : premier ? `Données limitées : ${premier.nom}` : 'Aucune donnée régionale'}<br />
+        {regionLocale && (local ? `Ma région · ${ar(local.prix)} · ${regionLocale}` : `Pas de donnée pour ${regionLocale}`)}{regionLocale && <br />}
+        {!fiables.length && premier && 'Aucun classement : moins de 3 marchés par région'}<br />
+        {moisAffiche(serie.mois, moisRecuperation)} · 1 {serie.unite?.toLowerCase() || 'unité'}<br />
+        {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.nom}</a> : source?.nom}
+      </p>
+      {donneeAncienne(serie.mois) && <p className="alerte-donnee">Donnée datant de plus de 6 mois.</p>}
+    </div>
+  );
+}
+
+export function SelecteurRegion({ sombre = false }) {
+  const { regions, regionLocale, changerRegion } = usePrix();
+  return (
+    <div className={`selecteur-region${sombre ? ' sombre' : ''}`}>
+      <label htmlFor="region-locale"><MapPin size={18} aria-hidden="true" /> Ma région</label>
+      <select id="region-locale" value={regionLocale} onChange={(event) => changerRegion(event.target.value)}>
+        <option value="">Choisir une région</option>
+        {regions.map((region) => <option key={region} value={region}>{region}</option>)}
+      </select>
+    </div>
+  );
+}
+
+export function CarteCatalogue({ p, rang = 0, masquerAnciennes = false }) {
+  const { favoris, basculer, data, donneesPam, regionLocale } = usePrix();
   const actif = favoris.includes(p.id);
-  const fiables = regionsFiables(p.regions);
-  const affiche = fiables[0] ?? p.regions[0];
+  const sourcePam = { nom: 'Programme alimentaire mondial', url: donneesPam?.url };
   return (
     <article className="carte apparait" style={{ animationDelay: `${Math.min(rang, 8) * 60}ms` }}>
       <button className={`coeur${actif ? ' actif' : ''}`} onClick={() => basculer(p.id)} aria-pressed={actif} aria-label={`Favori : ${p.nom}`}>
@@ -21,12 +56,10 @@ export function Carte({ p, rang = 0 }) {
       </button>
       <IconeProduit id={p.id} />
       <h3>{p.nom}{p.unite && <small> · 1 {p.unite}</small>}</h3>
-      <p className="prix">{ar(affiche.prix)}</p>
-      <p className="discret">
-        Estimation · {moisAffiche(p.mois, data?.recupereLe)}<br />
-        {fiables.length ? `Moins cher : ${affiche.nom}` : `Données limitées · ${affiche.nom}`} · {affiche.marches} marché{affiche.marches > 1 ? 's' : ''}<br />
-        {data?.source?.nom}
-      </p>
+      <div className="sources-prix">
+        <ResumeSource titre="Relevé observé" serie={p.releve} source={sourcePam} moisRecuperation={donneesPam?.recupereLe} regionLocale={regionLocale} pam masquerAnciennes={masquerAnciennes} />
+        <ResumeSource titre="Estimation (Banque mondiale)" serie={p.estimation} source={data?.source} moisRecuperation={data?.recupereLe} regionLocale={regionLocale} masquerAnciennes={masquerAnciennes} />
+      </div>
       <Link to={`/produits/${p.id}`} className="lien">Comparer <ArrowRight size={16} /></Link>
     </article>
   );
@@ -34,31 +67,13 @@ export function Carte({ p, rang = 0 }) {
 
 // Affiche le chargement ou l'erreur ; sinon le contenu.
 export function Etat({ children }) {
-  const { chargement, erreur, data, charger } = usePrix();
-  if (chargement) return <div className="etat" role="status"><Loader2 className="tourne" size={34} /><p>Chargement des prix…</p></div>;
-  if (!data) return (
+  const { chargement, erreur, data, pam, chargerTout } = usePrix();
+  if (chargement && pam.chargement) return <div className="etat" role="status"><Loader2 className="tourne" size={34} /><p>Chargement des prix…</p></div>;
+  if (!data && !pam.data) return (
     <div className="etat" role="alert">
-      <TriangleAlert size={34} /><p>{erreur}</p>
-      <button className="btn" onClick={charger}><RefreshCw size={16} /> Réessayer</button>
+      <TriangleAlert size={34} /><p>{[erreur, pam.erreur].filter(Boolean).join(' ')}</p>
+      <button className="btn" onClick={chargerTout}><RefreshCw size={16} /> Réessayer</button>
     </div>
   );
   return children;
-}
-
-// Carte dédiée aux relevés WFP
-export function CartePam({ p, rang = 0 }) {
-  const fiables = [...p.regions].filter((r) => r.marches >= 3).sort((a, b) => a.prix - b.prix);
-  const affiche = fiables[0] ?? p.regions[0];
-  const totalMarches = p.regions.reduce((n, r) => n + r.marches, 0);
-  return (
-    <article className="carte apparait" style={{ animationDelay: `${Math.min(rang, 8) * 60}ms` }}>
-      <IconeProduit id={p.id} />
-      <h3>{p.nom}{p.unite && <small> · 1 {p.unite.toLowerCase()}</small>}</h3>
-      {affiche && <><p className="prix">{ar(affiche.prix)}</p><p className="discret">
-        Relevé observé · {moisFr(p.mois)}<br />
-        {fiables.length ? `Moins cher : ${affiche.nom}` : 'données limitées'} · {totalMarches} marchés
-      </p></>}
-      <Link to="/releves" className="lien">Voir les régions <ArrowRight size={16} /></Link>
-    </article>
-  );
 }
