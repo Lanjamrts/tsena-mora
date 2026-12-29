@@ -4,7 +4,7 @@ import { repondre } from '../lib/bot.js';
 import { construireCatalogue } from '../lib/produits.js';
 
 const catalogue = construireCatalogue(prix.produits, pam.produits);
-const sourcePam = { nom: 'Programme alimentaire mondial (PAM)', url: pam.url };
+const sourcePam = { nom: 'Programme alimentaire mondial', url: pam.url };
 
 export default async function handler(req, res) {
   const secret = process.env.TELEGRAM_SECRET;

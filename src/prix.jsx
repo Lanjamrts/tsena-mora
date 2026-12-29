@@ -9,10 +9,16 @@ function lireFavoris() {
   catch { return []; }
 }
 
+function lireRegion() {
+  try { return localStorage.getItem('tm_region') ?? ''; }
+  catch { return ''; }
+}
+
 export function PrixProvider({ children }) {
   const [etat, setEtat] = useState({ chargement: true, erreur: '', data: null });
   const [pam, setPam] = useState({ chargement: true, erreur: '', data: null });
   const [favoris, setFavoris] = useState(lireFavoris);
+  const [regionLocale, setRegionLocale] = useState(lireRegion);
 
   const charger = useCallback(async () => {
     setEtat((e) => ({ ...e, chargement: !e.data, erreur: '' }));
@@ -35,7 +41,7 @@ export function PrixProvider({ children }) {
       if (!Array.isArray(data.produits)) throw new Error();
       setPam({ chargement: false, erreur: '', data });
     } catch {
-      setPam({ chargement: false, erreur: 'Impossible de récupérer les relevés PAM.', data: null });
+      setPam({ chargement: false, erreur: 'Impossible de récupérer les prix observés.', data: null });
     }
   }, []);
 
@@ -43,13 +49,15 @@ export function PrixProvider({ children }) {
 
   useEffect(() => { charger(); chargerPam(); }, [charger, chargerPam]);
   useEffect(() => { try { localStorage.setItem('tm_favoris', JSON.stringify(favoris)); } catch { /* stockage indisponible */ } }, [favoris]);
+  useEffect(() => { try { localStorage.setItem('tm_region', regionLocale); } catch { /* stockage indisponible */ } }, [regionLocale]);
 
   const basculer = (id) => setFavoris((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
 
   const produits = etat.data?.produits ?? [];
   const produitsPam = pam.data?.produits ?? [];
   const catalogue = construireCatalogue(produits, produitsPam);
-  return <Contexte.Provider value={{ ...etat, pam, produits, produitsPam, catalogue, donneesPam: pam.data, favoris, basculer, charger, chargerPam, chargerTout }}>{children}</Contexte.Provider>;
+  const regions = [...new Set([...produits, ...produitsPam].flatMap((produit) => produit.regions.map((region) => region.nom)))].sort((a, b) => a.localeCompare(b, 'fr'));
+  return <Contexte.Provider value={{ ...etat, pam, produits, produitsPam, catalogue, donneesPam: pam.data, favoris, basculer, regionLocale, changerRegion: setRegionLocale, regions, charger, chargerPam, chargerTout }}>{children}</Contexte.Provider>;
 }
 
 export const ar = (n) => `${n.toLocaleString('fr-FR')} Ar`;

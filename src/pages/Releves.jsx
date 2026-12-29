@@ -19,7 +19,7 @@ export default function Releves() {
 
   return (
     <section className="wrap">
-      <h1>Prix relevés par le PAM</h1>
+      <h1>Prix observés par région</h1>
       {data === undefined && <p role="status">Chargement…</p>}
       {data === null && <p>Aucun relevé disponible pour le moment.</p>}
       {data && (() => {
@@ -29,7 +29,7 @@ export default function Releves() {
         const moinsCher = fiables[0];
         const maximum = Math.max(...produit.regions.map((r) => r.prix));
         return <>
-          <p className="discret">Prix de détail observés ou agrégés depuis des observations. Source : <a href={data.url} target="_blank" rel="noreferrer">Programme alimentaire mondial</a> (CC BY-IGO), récupération du {new Date(data.recupereLe).toLocaleDateString('fr-FR')}.</p>
+          <p className="discret">Prix de détail relevés ou agrégés depuis des observations. Source : <a href={data.url} target="_blank" rel="noreferrer">Programme alimentaire mondial</a> (CC BY-IGO), récupération du {new Date(data.recupereLe).toLocaleDateString('fr-FR')}.</p>
           <div className="entete" style={{ flexWrap: 'wrap' }} role="group" aria-label="Choisir un produit">
             {data.produits.map((p) => (
               <button key={p.id} type="button" className="btn" aria-pressed={p.id === produit.id} onClick={() => setParams({ produit: p.id })} style={p.id === produit.id ? undefined : { background: 'var(--creme)', color: 'var(--brun)' }}>

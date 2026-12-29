@@ -5,7 +5,7 @@ import { agreger, lireLignes } from '../lib/worldbank.js';
 import { repondre } from '../lib/bot.js';
 import { agregerPam } from '../lib/pam.js';
 import { lienVersReleves, regionLaMoinsCherePam } from '../lib/pam.js';
-import { construireCatalogue, donneeAncienne, prioriserProduits } from '../lib/produits.js';
+import { construireCatalogue, donneeAncienne, prixDansRegion, prioriserProduits } from '../lib/produits.js';
 
 // Valeurs fictives, réservées aux tests.
 const l = (mois, region, riz) => ({ ISO3: 'MDG', price_date: `${mois}-01`, adm1_name: region, c_rice: riz, c_food_price_index: 2 });
@@ -32,7 +32,7 @@ test('le bot sépare les classements observés et estimés', () => {
   const releve = { id: 'maize-kg', nom: 'Maïs', unite: 'KG', mois: '2026-02', regions: [{ nom: 'Observation', prix: 100, marches: 3 }] };
   const produits = construireCatalogue([estimation], [releve]);
   const reponse = repondre('mais', { produits, source: { nom: 'Banque mondiale' }, sourcePam: { nom: 'Programme alimentaire mondial' } });
-  assert.match(reponse, /Relevé observé \(PAM\).*Observation : 100 Ar/s);
+  assert.match(reponse, /Relevé observé.*Observation : 100 Ar/s);
   assert.match(reponse, /Estimation \(Banque mondiale\).*Estimation : 210 Ar/s);
 });
 
@@ -113,4 +113,10 @@ test('signale une donnée de plus de six mois sans rendre récent le mois couran
   const maintenant = new Date('2026-08-01T12:00:00').getTime();
   assert.equal(donneeAncienne('2026-01', maintenant), true);
   assert.equal(donneeAncienne('2026-03', maintenant), false);
+});
+
+test('renvoie le prix local de la région choisie ou aucun prix', () => {
+  const serie = { regions: [{ nom: 'Boeny', prix: 900 }, { nom: 'Atsinanana', prix: 1200 }] };
+  assert.equal(prixDansRegion(serie, 'Boeny').prix, 900);
+  assert.equal(prixDansRegion(serie, 'Sava'), null);
 });
