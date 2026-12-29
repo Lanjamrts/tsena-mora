@@ -104,9 +104,21 @@ test('le catalogue associe uniquement les identifiants explicitement déclarés'
   const catalogue = construireCatalogue([estimation, estimationRiz], [releveMais, releveRiz]);
   const mais = catalogue.find((p) => p.id === 'maize_fao');
   assert.deepEqual([mais.estimation, mais.releve], [estimation, releveMais]);
-  assert.equal(catalogue.filter((p) => p.nom === 'Riz local').length, 2);
-  assert.equal(catalogue.find((p) => p.id === 'rice').releve, null);
-  assert.equal(catalogue.find((p) => p.id === 'pam-rice-local-kg').estimation, null);
+  const riz = catalogue.find((p) => p.id === 'rice');
+  assert.deepEqual([riz.estimation, riz.releve], [estimationRiz, releveRiz]);
+  assert.equal(catalogue.filter((p) => p.nom === 'Riz local').length, 1);
+  assert.equal(catalogue.find((p) => p.id === 'pam-rice-local-kg'), undefined);
+});
+
+test('rice (Banque mondiale) associé à rice-local-kg (PAM), riz gasy séparé', () => {
+  const estimationRiz = { id: 'rice', nom: 'Riz local', unite: 'kg', mois: '2026-02', regions: [] };
+  const estimationGasy = { id: 'rice_gasy_fao', nom: 'Riz gasy', unite: 'kg', mois: '2026-02', regions: [] };
+  const releveRiz = { id: 'rice-local-kg', nom: 'Riz local', unite: 'KG', mois: '2026-02', regions: [] };
+  const catalogue = construireCatalogue([estimationRiz, estimationGasy], [releveRiz]);
+  const riz = catalogue.find((p) => p.id === 'rice');
+  assert.deepEqual([riz.estimation, riz.releve], [estimationRiz, releveRiz]);
+  const gasy = catalogue.find((p) => p.id === 'rice_gasy_fao');
+  assert.deepEqual([gasy.estimation, gasy.releve], [estimationGasy, null]);
 });
 
 test('signale une donnée de plus de six mois sans rendre récent le mois courant', () => {

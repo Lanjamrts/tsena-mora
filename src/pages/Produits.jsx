@@ -17,7 +17,7 @@ export default function Produits({ favorisSeuls = false }) {
           <Search size={20} aria-hidden="true" />
           <input value={q} onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })} placeholder="Rechercher…" aria-label="Rechercher un produit" />
         </div>
-        <SelecteurRegion />
+        <SelecteurRegion sombre />
         <Etat>
           {liste.length ? <div className="grille">{liste.map((p, i) => <CarteCatalogue key={p.id} p={p} rang={i} />)}</div>
             : <p className="etat">{favorisSeuls && !q ? 'Aucun favori. Touchez le cœur d’un produit pour l’ajouter.' : 'Aucun produit trouvé.'}</p>}

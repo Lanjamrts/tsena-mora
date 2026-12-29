@@ -12,31 +12,29 @@ export function IconeProduit({ id, size = 28 }) {
 }
 
 function ResumeSource({ titre, serie, source, moisRecuperation, regionLocale, pam = false, masquerAnciennes = false }) {
-  if (serie && masquerAnciennes && donneeAncienne(serie.mois)) return null;
+  if (!serie) return null;
+  if (masquerAnciennes && donneeAncienne(serie.mois)) return null;
   const fiables = pam ? regionsFiablesPam(serie?.regions) : regionsFiables(serie?.regions);
   const premier = fiables[0] ?? serie?.regions?.[0];
   const local = prixDansRegion(serie, regionLocale);
   return (
     <div className="source-prix">
       <h4>{titre}</h4>
-      {serie ? <>
-        {premier ? <p className="prix">{ar(premier.prix)}</p> : <p className="discret">Aucun prix disponible.</p>}
-        <p className="discret">{fiables.length ? `Moins cher · ${ar(premier.prix)} · ${premier.nom}` : premier ? `Prix disponible · ${ar(premier.prix)} · ${premier.nom}` : 'Aucun prix régional disponible'}<br />
-          {regionLocale ? local ? `Ma région · ${ar(local.prix)} · ${regionLocale}` : `Pas de donnée pour ${regionLocale}` : 'Choisissez votre région pour voir le prix local'}<br />
-          {fiables.length ? `${premier.marches} marchés classés` : 'Aucun classement : moins de 3 marchés par région'}<br />
-          {moisAffiche(serie.mois, moisRecuperation)} · 1 {serie.unite?.toLowerCase() || 'unité'}<br />
-          {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.nom}</a> : source?.nom}
-        </p>
-        {donneeAncienne(serie.mois) && <p className="alerte-donnee">Donnée datant de plus de 6 mois.</p>}
-      </> : <><p className="discret">{regionLocale ? `Pas de donnée pour ${regionLocale} dans cette source.` : 'Aucune donnée correspondante dans cette source.'}</p><p className="discret">{source?.nom}</p></>}
+      <p className="discret">{fiables.length ? `Moins cher · ${ar(premier.prix)} · ${premier.nom}` : premier ? `Prix disponible · ${ar(premier.prix)} · ${premier.nom}` : 'Aucun prix régional disponible'}<br />
+        {regionLocale ? local ? `Ma région · ${ar(local.prix)} · ${regionLocale}` : `Pas de donnée pour ${regionLocale}` : 'Choisissez votre région pour voir le prix local'}<br />
+        {fiables.length ? `${premier.marches} marchés dans cette région` : 'Aucun classement : moins de 3 marchés par région'}<br />
+        {moisAffiche(serie.mois, moisRecuperation)} · 1 {serie.unite?.toLowerCase() || 'unité'}<br />
+        {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.nom}</a> : source?.nom}
+      </p>
+      {donneeAncienne(serie.mois) && <p className="alerte-donnee">Donnée datant de plus de 6 mois.</p>}
     </div>
   );
 }
 
-export function SelecteurRegion() {
+export function SelecteurRegion({ sombre = false }) {
   const { regions, regionLocale, changerRegion } = usePrix();
   return (
-    <div className="selecteur-region">
+    <div className={`selecteur-region${sombre ? ' sombre' : ''}`}>
       <label htmlFor="region-locale"><MapPin size={18} aria-hidden="true" /> Ma région</label>
       <select id="region-locale" value={regionLocale} onChange={(event) => changerRegion(event.target.value)}>
         <option value="">Choisir une région</option>
