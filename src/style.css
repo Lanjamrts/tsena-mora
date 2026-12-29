@@ -32,9 +32,6 @@ section.wrap { padding-block:2.5rem; }
 .selecteur-region { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.45rem .7rem; width:min(100%,420px); margin-block:0 1.25rem; }
 .selecteur-region label { display:flex; align-items:center; gap:.35rem; font-weight:700; color:var(--brun); }
 .selecteur-region select { min-width:0; width:100%; border:1px solid #4a1a1240; border-radius:8px; background:var(--blanc); color:var(--noir); font:inherit; padding:.55rem .65rem; }
-.selecteur-region.sombre label { color:var(--blanc); }
-.selecteur-region.sombre select { background:var(--noir); color:var(--creme); border-color:var(--creme); }
-.selecteur-region.sombre select option { background:var(--noir); color:var(--creme); }
 .btn { display:inline-flex; align-items:center; gap:.4rem; border:0; cursor:pointer; background:var(--brun); color:var(--creme); font:inherit; font-weight:700; padding:.7rem 1.3rem; border-radius:99px; text-decoration:none; transition:transform .2s,background .2s; }
 .btn:hover { background:var(--noir); transform:translateY(-2px); }
 .btn:active { transform:translateY(0) scale(.97); }

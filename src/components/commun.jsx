@@ -20,25 +20,32 @@ function ResumeSource({ titre, serie, source, moisRecuperation, regionLocale, pa
   const ancien = donneeAncienne(serie.mois);
   const vedette = local ?? premier;
   const limite = Boolean(vedette) && vedette.marches < 3;
-  const marches = premier ? premier.marches : 0;
+  const marches = vedette ? vedette.marches : 0;
   return (
     <div className="source-prix">
       <h4>{titre}</h4>
-      {regionLocale ? local ? (
+      {regionLocale ? (
         <>
-          <p className="prix">{ar(local.prix)}</p>
-          {premier && premier.nom !== local.nom && <p className="moins-cher">Moins cher : {premier.nom}, {ar(premier.prix)}</p>}
-          {limite && <p className="discret limite">Données limitées : {local.marches} marché{local.marches > 1 ? 's' : ''}</p>}
-        </>
-      ) : (
-        <>
-          <p className="discret">Pas de donnée pour {regionLocale} dans cette source.</p>
-          {premier && <p className="moins-cher">Moins cher : {premier.nom}, {ar(premier.prix)}</p>}
+          <p className="discret">Prix à {regionLocale}</p>
+          {local ? (
+            <>
+              <p className="prix">{ar(local.prix)}</p>
+              {local.nom === premier.nom && premier && premier.marches >= 3 && <p className="discret">C'est la région la moins chère.</p>}
+              {premier && premier.nom !== local.nom && <p className="moins-cher">Moins cher : {premier.nom}, {ar(premier.prix)}</p>}
+              {limite && <p className="discret limite">Données limitées.</p>}
+            </>
+          ) : (
+            <>
+              <p className="discret">Pas de donnée pour {regionLocale} dans cette source.</p>
+              {premier && <p className="moins-cher">Moins cher : {premier.nom}, {ar(premier.prix)}</p>}
+            </>
+          )}
         </>
       ) : premier ? (
         <>
+          <p className="discret">Moins cher : {premier.nom}</p>
           <p className="prix">{ar(premier.prix)}</p>
-          {limite && <p className="discret limite">Données limitées : {premier.marches} marché{premier.marches > 1 ? 's' : ''}</p>}
+          {limite && <p className="discret limite">Données limitées.</p>}
         </>
       ) : (
         <p className="discret">Aucune donnée régionale.</p>
