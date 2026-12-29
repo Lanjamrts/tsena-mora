@@ -32,9 +32,6 @@ section.wrap { padding-block:2.5rem; }
 .selecteur-region { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.45rem .7rem; width:min(100%,420px); margin-block:0 1.25rem; }
 .selecteur-region label { display:flex; align-items:center; gap:.35rem; font-weight:700; color:var(--brun); }
 .selecteur-region select { min-width:0; width:100%; border:1px solid #4a1a1240; border-radius:8px; background:var(--blanc); color:var(--noir); font:inherit; padding:.55rem .65rem; }
-.selecteur-region.sombre label { color:var(--blanc); }
-.selecteur-region.sombre select { background:var(--noir); color:var(--creme); border-color:var(--creme); }
-.selecteur-region.sombre select option { background:var(--noir); color:var(--creme); }
 .btn { display:inline-flex; align-items:center; gap:.4rem; border:0; cursor:pointer; background:var(--brun); color:var(--creme); font:inherit; font-weight:700; padding:.7rem 1.3rem; border-radius:99px; text-decoration:none; transition:transform .2s,background .2s; }
 .btn:hover { background:var(--noir); transform:translateY(-2px); }
 .btn:active { transform:translateY(0) scale(.97); }
@@ -45,8 +42,8 @@ section.wrap { padding-block:2.5rem; }
 .atout svg { color:var(--caramel); margin-bottom:.6rem; transition:transform .3s ease; }
 .atout:hover svg { transform:scale(1.12) rotate(-4deg); }
 .titre { display:flex; justify-content:space-between; align-items:center; }
-.section-produits { background:linear-gradient(rgba(30,30,30,.68),rgba(30,30,30,.68)),url('/media/legumes.webp') center/cover no-repeat; padding-block:2.5rem; }
-.section-produits h1,.section-produits .etat { color:var(--blanc); }
+.section-produits { background:var(--creme); padding-block:2.5rem; }
+.section-produits h1,.section-produits .etat { color:var(--noir); }
 .entete-produits { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.25rem; }
 .entete-produits h2 { margin:0; }
 .entete-produits .lien { margin:0; }
@@ -57,7 +54,10 @@ section.wrap { padding-block:2.5rem; }
 .sources-prix { display:grid; gap:.55rem; margin-top:.75rem; }
 .source-prix + .source-prix { border-top:1px solid #4a1a1226; padding-top:.55rem; }
 .source-prix h4 { color:var(--brun); font-size:.9rem; }
-.source-prix .prix { font-size:1.35rem; }
+.source-prix .prix { font-size:2.4rem; }
+.moins-cher { font-size:1rem; font-weight:700; color:var(--brun); margin-top:.2rem; }
+.limite { font-size:.85rem; font-weight:700; color:var(--brun); margin-top:.2rem; }
+.source-ligne { font-size:.85rem; opacity:.85; margin-top:.25rem; }
 .alerte-donnee { color:var(--brun); font-size:.8rem; font-weight:700; }
 .carte small,.discret { font-weight:400; font-size:.88rem; opacity:.75; }
 .icone { display:inline-grid; place-items:center; padding:.8rem; border-radius:16px; background:var(--creme); color:var(--brun); transition:transform .3s ease,background .3s ease; }
@@ -94,6 +94,12 @@ footer .footer-logo { display:block; width:108px; height:72px; object-fit:contai
 .defile.visible { opacity:1; transform:none; }
 .page { min-height:70vh; animation:pageIn .4s ease both; }
 @keyframes pageIn { from { opacity:0; transform:translateY(10px); } }
+.replie { border:1px solid #4a1a1226; border-radius:20px; margin-top:1.25rem; overflow:hidden; }
+.replie summary { padding:1rem 1.3rem; font-weight:700; color:var(--brun); background:rgba(255,255,255,.6); cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+.replie summary::-webkit-details-marker { display:none; }
+.replie summary::marker { display:none; }
+.replie[open] summary { border-bottom:1px solid #4a1a1226; background:rgba(255,255,255,.4); }
+.replie .grille { padding:1rem 1.3rem 1.3rem; }
 @keyframes descend { from { opacity:0; transform:translateY(-100%); } }
 @keyframes zoome { from { transform:scale(1); } to { transform:scale(1.07); } }
 @keyframes monte { from { opacity:0; transform:translateY(18px); } }

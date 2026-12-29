@@ -17,17 +17,42 @@ function ResumeSource({ titre, serie, source, moisRecuperation, regionLocale, pa
   const fiables = pam ? regionsFiablesPam(serie?.regions) : regionsFiables(serie?.regions);
   const premier = fiables[0] ?? serie?.regions?.[0];
   const local = prixDansRegion(serie, regionLocale);
+  const ancien = donneeAncienne(serie.mois);
+  const vedette = local ?? premier;
+  const limite = Boolean(vedette) && vedette.marches < 3;
+  const marches = vedette ? vedette.marches : 0;
   return (
     <div className="source-prix">
       <h4>{titre}</h4>
-      {premier && <p className="prix">{ar(premier.prix)}</p>}
-      <p className="discret">{fiables.length ? `Moins cher : ${premier.nom} (${premier.marches} marché${premier.marches > 1 ? 's' : ''})` : premier ? `Données limitées : ${premier.nom}` : 'Aucune donnée régionale'}<br />
-        {regionLocale && (local ? `Ma région · ${ar(local.prix)} · ${regionLocale}` : `Pas de donnée pour ${regionLocale}`)}{regionLocale && <br />}
-        {!fiables.length && premier && 'Aucun classement : moins de 3 marchés par région'}<br />
-        {moisAffiche(serie.mois, moisRecuperation)} · 1 {serie.unite?.toLowerCase() || 'unité'}<br />
-        {source?.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.nom}</a> : source?.nom}
-      </p>
-      {donneeAncienne(serie.mois) && <p className="alerte-donnee">Donnée datant de plus de 6 mois.</p>}
+      {regionLocale ? (
+        <>
+          <p className="discret">Prix à {regionLocale}</p>
+          {local ? (
+            <>
+              <p className="prix">{ar(local.prix)}</p>
+              {local.nom === premier.nom && premier && premier.marches >= 3 && <p className="discret">C'est la région la moins chère.</p>}
+              {premier && premier.nom !== local.nom && <p className="moins-cher">Moins cher : {premier.nom}, {ar(premier.prix)}</p>}
+              {limite && <p className="discret limite">Données limitées.</p>}
+            </>
+          ) : (
+            <>
+              <p className="discret">Pas de donnée pour {regionLocale} dans cette source.</p>
+              {premier && <p className="moins-cher">Moins cher : {premier.nom}, {ar(premier.prix)}</p>}
+            </>
+          )}
+        </>
+      ) : premier ? (
+        <>
+          <p className="discret">Moins cher : {premier.nom}</p>
+          <p className="prix">{ar(premier.prix)}</p>
+          {limite && <p className="discret limite">Données limitées.</p>}
+        </>
+      ) : (
+        <p className="discret">Aucune donnée régionale.</p>
+      )}
+      <p className="discret source-ligne">{moisAffiche(serie.mois, moisRecuperation)} · {marches} marché{marches > 1 ? 's' : ''}</p>
+      {ancien && <p className="alerte-donnee" role="alert">Donnée datant de plus de 6 mois.</p>}
+      <p className="discret">{source?.nom}</p>
     </div>
   );
 }

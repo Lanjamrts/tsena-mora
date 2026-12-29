@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Search, MapPin } from 'lucide-react';
 import { usePrix } from '../prix.jsx';
 import { CarteCatalogue, Etat, SelecteurRegion } from '../components/commun.jsx';
@@ -33,7 +33,14 @@ export default function Accueil() {
         </div>
         <SelecteurRegion />
         <Etat>
-          {recents.length ? <div className="grille">{recents.map((p, i) => <CarteCatalogue key={p.id} p={p} rang={i} masquerAnciennes />)}</div>
+          {recents.length ? (
+            <>
+              <div className="grille">{recents.slice(0, 6).map((p, i) => <CarteCatalogue key={p.id} p={p} rang={i} masquerAnciennes />)}</div>
+              <div className="entete-produits">
+                <Link to="/produits" className="btn">Voir tous les produits</Link>
+              </div>
+            </>
+          )
             : <p className="discret">Aucun produit avec des données de moins de 6 mois n’est disponible.</p>}
         </Etat>
       </section>
