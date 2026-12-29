@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { agreger, lireLignes } from '../lib/worldbank.js';
 import { repondre } from '../lib/bot.js';
 import { agregerPam } from '../lib/pam.js';
+import { lienVersReleves, regionLaMoinsCherePam } from '../lib/pam.js';
+import { prioriserProduits } from '../lib/produits.js';
 
 // Valeurs fictives, réservées aux tests.
 const l = (mois, region, riz) => ({ ISO3: 'MDG', price_date: `${mois}-01`, adm1_name: region, c_rice: riz, c_food_price_index: 2 });
@@ -55,4 +58,29 @@ test('PAM : dernier mois, médiane et nombre de marchés', () => {
   const r = (date, market, price) => ({ date, market, price, admin1: 'A', commodity: 'X', unit: 'KG' });
   const [p] = agregerPam([r('2000-01-15', 'm1', '999'), r('2000-02-15', 'm1', '10'), r('2000-02-15', 'm2', '30'), r('2000-02-15', 'm3', '20')]);
   assert.deepEqual([p.mois, p.regions[0].prix, p.regions[0].marches], ['2000-02', 20, 3]);
+});
+
+test('priorise les produits courants avant la limite des cartes', () => {
+  const produits = ['Farine', 'Sucre', 'Riz importé', 'Manioc', 'Huile', 'Haricots', 'Riz local', 'Niébé'].map((nom) => ({ id: nom, nom }));
+  const tries = prioriserProduits(produits);
+  assert.deepEqual(tries.map((p) => p.nom), ['Riz importé', 'Riz local', 'Huile', 'Sucre', 'Manioc', 'Haricots', 'Farine', 'Niébé']);
+  assert.deepEqual(tries.slice(0, 8).filter((p) => p.nom.startsWith('Riz')).length, 2);
+});
+
+test('la carte PAM choisit la région fiable et son nombre de marchés', () => {
+  const regions = [{ nom: 'A', prix: 10, marches: 1 }, { nom: 'B', prix: 20, marches: 4 }, { nom: 'C', prix: 15, marches: 3 }];
+  assert.deepEqual(regionLaMoinsCherePam(regions), { nom: 'C', prix: 15, marches: 3 });
+  assert.equal(regionLaMoinsCherePam([{ nom: 'A', prix: 10, marches: 2 }]).marches, 2);
+});
+
+test('le lien des relevés transmet l’identifiant sélectionné', () => {
+  assert.equal(lienVersReleves('rice-local-kg'), '/releves?produit=rice-local-kg');
+  assert.equal(lienVersReleves('huile & sucre'), '/releves?produit=huile%20%26%20sucre');
+});
+
+test('Actions met à jour chaque source indépendamment', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/prix.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /run: node scripts\/maj-prix\.js\s+continue-on-error: true/);
+  assert.match(workflow, /run: node scripts\/telecharger-pam\.mjs\s+continue-on-error: true/);
+  assert.match(workflow, /git add .*public\/data\/pam\.json/);
 });

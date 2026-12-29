@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, Scale, RefreshCw, MapPin } from 'lucide-react';
 import { usePrix } from '../prix.jsx';
 import { Carte, CartePam, Etat } from '../components/commun.jsx';
+import { prioriserProduits } from '../../lib/produits.js';
 
 export default function Accueil() {
   const { produits, produitsPam } = usePrix();
@@ -58,7 +59,7 @@ export default function Accueil() {
           <h2>Relevés WFP récents</h2>
           <Link to="/releves" className="lien">Tous les relevés</Link>
         </div>
-        {pamRecents.length ? <div className="grille">{pamRecents.slice(0, 8).map((p, i) => <CartePam key={p.id} p={p} rang={i} />)}</div>
+        {pamRecents.length ? <div className="grille">{prioriserProduits(pamRecents).slice(0, 8).map((p, i) => <CartePam key={p.id} p={p} rang={i} />)}</div>
           : <p className="discret">Aucun relevé récent disponible.</p>}
       </section>
       <section className="wrap">
@@ -74,7 +75,7 @@ export default function Accueil() {
           <h2>Estimations</h2>
           <Link to="/produits" className="lien">Voir les estimations</Link>
         </div>
-        <Etat><div className="grille">{produits.slice(0, 8).map((p, i) => <Carte key={p.id} p={p} rang={i} />)}</div></Etat>
+        <Etat><div className="grille">{prioriserProduits(produits).slice(0, 8).map((p, i) => <Carte key={p.id} p={p} rang={i} />)}</div></Etat>
       </section>
     </>
   );

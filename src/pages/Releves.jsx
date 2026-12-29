@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ar, moisFr } from '../prix.jsx';
+import { regionsFiablesPam } from '../../lib/pam.js';
 
 const ancien = (mois) => Date.now() - new Date(`${mois}-01T12:00:00`).getTime() > 183 * 24 * 3600 * 1000;
 const marches = (n) => `${n} marché${n > 1 ? 's' : ''}`;
 
 export default function Releves() {
   const [data, setData] = useState(undefined);
-  const [selection, setSelection] = useState('');
+  const [params, setParams] = useSearchParams();
   useEffect(() => {
     fetch('/data/pam.json').then((r) => r.json()).then((d) => {
       setData(d);
-      setSelection(d.produits?.[0]?.id ?? '');
+      const existe = d.produits?.some((p) => p.id === params.get('produit'));
+      if (!existe && d.produits?.[0]) setParams({ produit: d.produits[0].id }, { replace: true });
     }).catch(() => setData(null));
   }, []);
 
@@ -20,16 +23,16 @@ export default function Releves() {
       {data === undefined && <p role="status">Chargement…</p>}
       {data === null && <p>Aucun relevé disponible pour le moment.</p>}
       {data && (() => {
-        const produit = data.produits.find((p) => p.id === selection) ?? data.produits[0];
+        const produit = data.produits.find((p) => p.id === params.get('produit')) ?? data.produits[0];
         if (!produit) return <p>Aucun relevé disponible pour le moment.</p>;
-        const fiables = [...produit.regions].filter((r) => r.marches >= 3).sort((a, b) => a.prix - b.prix);
+        const fiables = regionsFiablesPam(produit.regions);
         const moinsCher = fiables[0];
         const maximum = Math.max(...produit.regions.map((r) => r.prix));
         return <>
           <p className="discret">Prix de détail observés ou agrégés depuis des observations. Source : <a href={data.url} target="_blank" rel="noreferrer">Programme alimentaire mondial</a> (CC BY-IGO), récupération du {new Date(data.recupereLe).toLocaleDateString('fr-FR')}.</p>
           <div className="entete" style={{ flexWrap: 'wrap' }} role="group" aria-label="Choisir un produit">
             {data.produits.map((p) => (
-              <button key={p.id} type="button" className="btn" aria-pressed={p.id === produit.id} onClick={() => setSelection(p.id)} style={p.id === produit.id ? undefined : { background: 'var(--creme)', color: 'var(--brun)' }}>
+              <button key={p.id} type="button" className="btn" aria-pressed={p.id === produit.id} onClick={() => setParams({ produit: p.id })} style={p.id === produit.id ? undefined : { background: 'var(--creme)', color: 'var(--brun)' }}>
                 {p.nom}
               </button>
             ))}
